@@ -10,7 +10,7 @@ O Code abre os projetos que estão no tablet, com as cores e o motor de edição
 
 ## Instalar
 
-1. Baixe o [Code.apk](https://github.com/jhonatanffelipe/traco/releases/latest/download/Code.apk) (7 MB) no tablet.
+1. Baixe o [Code.apk](https://github.com/jhonatanffelipe/code/releases/latest/download/Code.apk) (7 MB) no tablet.
 2. Abra o arquivo e permita a instalação de fontes desconhecidas.
 3. Escolha as cores, permita o acesso aos arquivos e toque em um projeto.
 
