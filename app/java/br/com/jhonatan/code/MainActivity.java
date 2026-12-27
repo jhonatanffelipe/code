@@ -1,4 +1,4 @@
-package br.com.jhonatan.traco;
+package br.com.jhonatan.code;
 
 import android.Manifest;
 import android.app.Activity;
@@ -69,7 +69,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
-        prefs = getSharedPreferences("traco", MODE_PRIVATE);
+        prefs = getSharedPreferences("code", MODE_PRIVATE);
         super.onCreate(b);
         try {
             File f = getFilesDir(), bin = new File(f, "bin");
@@ -78,22 +78,22 @@ public final class MainActivity extends Activity {
             motor = new Motor(new File(bin, "git").getPath(), Motor.ambiente("GIT_EXEC_PATH", bin.getPath(), "PATH", bin + ":/system/bin", "HOME", f.getPath(),
                 "XDG_CONFIG_HOME", f.getPath(), "TMPDIR", getCacheDir().getPath()));
         } catch (Exception e) {
-            avisar("O Traço não conseguiu preparar o Git", String.valueOf(e.getMessage()));
+            avisar("O Code não conseguiu preparar o Git", String.valueOf(e.getMessage()));
             return;
         }
         guardarPasta(getIntent());
-        barras(prefs.getString("barra", "#21222c"), prefs.getBoolean("claro", false));
+        barras(prefs.getString("barra", "#191a1b"), prefs.getBoolean("claro", false));
         android.content.pm.PackageInfo w = Build.VERSION.SDK_INT >= 26 ? WebView.getCurrentWebViewPackage() : null;
         int v = 0;
         try { if (w != null) v = Integer.parseInt(w.versionName.split("\\.")[0]); } catch (RuntimeException ignored) { }
-        if (v > 0 && v < 90) avisar("Atualize o Android System WebView", "A versão deste tablet (" + v + ") é antiga demais para o editor. Atualize o Android System WebView na Play Store e abra o Traço de novo.");
+        if (v > 0 && v < 90) avisar("Atualize o Android System WebView", "A versão deste tablet (" + v + ") é antiga demais para o editor. Atualize o Android System WebView na Play Store e abra o Code de novo.");
         montar();
     }
 
     private void montar() {
         pronto = false;
         web = new Tela(this);
-        web.setBackgroundColor(Color.parseColor(prefs.getString("barra", "#21222c")));
+        web.setBackgroundColor(Color.parseColor(prefs.getString("barra", "#191a1b")));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -273,7 +273,7 @@ public final class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int q, String[] p, int[] r) {
         if (temArquivos()) js("window.__acordar&&window.__acordar()");
-        else avisar("Falta a permissão", "Sem acesso aos arquivos, o Traço não consegue abrir seus projetos. Libere em Configurações > Apps > Traço > Permissões.");
+        else avisar("Falta a permissão", "Sem acesso aos arquivos, o Code não consegue abrir seus projetos. Libere em Configurações > Apps > Code > Permissões.");
     }
 
     private void pedirPasta() {
@@ -292,7 +292,7 @@ public final class MainActivity extends Activity {
     protected void onActivityResult(int q, int r, Intent d) {
         if (q != PEDE_PASTA || r != RESULT_OK || d == null || d.getData() == null) return;
         String p = caminho(DocumentsContract.getTreeDocumentId(d.getData()), d.getData().getAuthority());
-        if (p == null || !new File(p).isDirectory()) { avisar("Escolha outra pasta", "O Traço abre pastas do armazenamento interno do tablet. Cartão de memória e nuvem não servem."); return; }
+        if (p == null || !new File(p).isDirectory()) { avisar("Escolha outra pasta", "O Code abre pastas do armazenamento interno do tablet. Cartão de memória e nuvem não servem."); return; }
         pastaPendente = p;
         entregarPasta();
     }

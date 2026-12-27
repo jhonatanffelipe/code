@@ -4,3 +4,4 @@ app/assets/
 *.apk
 *.idsig
 *.jks
+*.sha256

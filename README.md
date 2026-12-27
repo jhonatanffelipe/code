@@ -1,16 +1,16 @@
-<p align="center"><img src="docs/icone.png" width="120" alt="Ícone do Traço"></p>
+<p align="center"><img src="docs/icone-code.png" width="120" alt="Ícone do Code"></p>
 
-# Traço
+# Code
 
-Leitor e editor de código para tablet Android, com o Git à mostra.
+Leitor e editor de código para tablet Android, com o Git à mostra e as cores do VS Code.
 
-![Código React aberto, com o autor no fim da linha](docs/prints/01-leitura.png)
+![Código React aberto, com o autor no fim da linha](docs/telas/01-leitura.png)
 
-O Traço abre os projetos que estão no tablet, com as cores e o motor de edição do VS Code. Ele mostra o que você está mudando, quem escreveu cada linha e como o arquivo chegou até aqui.
+O Code abre os projetos que estão no tablet, com as cores e o motor de edição do VS Code. Ele mostra o que você está mudando, quem escreveu cada linha e como o arquivo chegou até aqui.
 
 ## Instalar
 
-1. Baixe o [Traco.apk](https://github.com/jhonatanffelipe/traco/raw/download/Traco.apk) (7 MB) no tablet.
+1. Baixe o [Code.apk](https://github.com/jhonatanffelipe/traco/releases/latest/download/Code.apk) (7 MB) no tablet.
 2. Abra o arquivo e permita a instalação de fontes desconhecidas.
 3. Escolha as cores, permita o acesso aos arquivos e toque em um projeto.
 
@@ -19,7 +19,7 @@ Requisitos: Android 8 ou superior, processador ARM64 e Android System WebView 90
 ## Ler
 
 - Cores para TypeScript, React, JavaScript, CSS, HTML, JSON, SQL, Delphi, Python e outras linguagens.
-- O arquivo abre em modo leitura, sem teclado. O lápis libera a edição, e o Traço salva sozinho.
+- O arquivo abre em modo leitura, sem teclado. O lápis libera a edição, e o Code salva sozinho.
 - Toque em um nome para ver **Definição**, **Referências** ou **Tipo**, inclusive entre arquivos e com atalhos do `tsconfig`.
 - Toque nos números para selecionar linhas e copiar. Dois dedos mudam o tamanho da letra.
 - Busca no projeto inteiro e abertura de arquivo pelo nome.
@@ -28,9 +28,9 @@ Requisitos: Android 8 ou superior, processador ARM64 e Android System WebView 90
 
 | O que mudou | Histórico |
 | --- | --- |
-| ![Comparação lado a lado](docs/prints/02-diferencas.png) | ![Gráfico de commits e arquivos de um commit](docs/prints/03-historico.png) |
+| ![Comparação lado a lado](docs/telas/02-diferencas.png) | ![Gráfico de commits e arquivos de um commit](docs/telas/03-historico.png) |
 | **Autor da linha** | **Referências** |
-| ![Cartão com autor, data e mensagem](docs/prints/04-autor.png) | ![Referências no projeto](docs/prints/05-referencias.png) |
+| ![Cartão com autor, data e mensagem](docs/telas/04-autor.png) | ![Referências no projeto](docs/telas/05-referencias.png) |
 
 - Marcas na margem e comparação com o último commit.
 - Autor, data e mensagem no fim da linha, com a história daquela linha.
@@ -39,7 +39,7 @@ Requisitos: Android 8 ou superior, processador ARM64 e Android System WebView 90
 
 ## Markdown
 
-![README formatado, com um parágrafo em edição](docs/prints/08-markdown.png)
+![README formatado, com um parágrafo em edição](docs/telas/08-markdown.png)
 
 O texto formatado é o próprio editor. Toque em qualquer ponto e escreva; Enter cria parágrafo ou item, e apagar no começo junta com o de cima.
 
@@ -48,15 +48,17 @@ O texto formatado é o próprio editor. Toque em qualquer ponto e escreva; Enter
 - Blocos `mermaid` aparecem desenhados, nas cores do tema. Toque para ampliar; o lápis abre o código.
 - Só o que você mexeu muda no arquivo. O botão `</>` abre o Markdown puro, e o cadeado trava para só ler.
 
-![Fluxograma Mermaid desenhado no meio do texto](docs/prints/09-mermaid.png)
+![Fluxograma Mermaid desenhado no meio do texto](docs/telas/09-mermaid.png)
 
 ## Cores
 
-| Seis temas | GitHub Claro |
+| VS Code Escuro e os outros temas | VS Code Claro |
 | --- | --- |
-| ![Os seis temas](docs/prints/06-cores.png) | ![Tema claro](docs/prints/07-claro.png) |
+| ![Os oito temas](docs/telas/06-temas.png) | ![Tema claro do VS Code](docs/telas/07-claro.png) |
 
-São os mesmos do [Terminal](https://github.com/jhonatanffelipe/terminal) e do Laço.
+O Code abre com o tema nativo do VS Code, e a versão clara também está lá. Drácula, Nord, One Dark, GitHub Claro, Catppuccin Latte e Solarized Claro continuam a um toque.
+
+![O mesmo arquivo no tema Drácula](docs/telas/10-dracula.png)
 
 ## Limites
 
@@ -72,8 +74,8 @@ A tela é uma página dentro do app, com o [Monaco](https://github.com/microsoft
 
 | Arquivo | Papel |
 | --- | --- |
-| [`Motor.java`](app/java/br/com/jhonatan/traco/Motor.java) | Arquivos e Git, sem depender do Android |
-| [`MainActivity.java`](app/java/br/com/jhonatan/traco/MainActivity.java) | Casca Android |
+| [`Motor.java`](app/java/br/com/jhonatan/code/Motor.java) | Arquivos e Git, sem depender do Android |
+| [`MainActivity.java`](app/java/br/com/jhonatan/code/MainActivity.java) | Casca Android |
 | [`app.ts`](web/src/app.ts) | Interface |
 | [`git.ts`](web/src/git.ts) | Consultas ao Git |
 | [`nota.ts`](web/src/nota.ts) | Markdown editável no lugar |
@@ -92,6 +94,12 @@ Em um Ubuntu 24.04, com o `libgit.so` gerado pelo script `2-git.sh` do Laço:
 SDK=/caminho/do/sdk GIT=/caminho/do/libgit.so scripts/apk.sh
 ```
 
+## Publicar uma versão
+
+Envie `Code.apk` e `Code.apk.sha256` para o ramo `download` e, em **Actions > Publicar release**, toque em **Run workflow**. O ramo é apagado no fim.
+
 ## Licença
 
-GPLv2, a mesma do [Git](https://git-scm.com). Também usa Monaco, Shiki, TypeScript, [Mermaid](https://mermaid.js.org), [marked](https://marked.js.org), [DOMPurify](https://github.com/cure53/DOMPurify), os tipos do React e [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts), cada um com a própria licença.
+GPLv2, a mesma do [Git](https://git-scm.com). Os temas nativos vêm do [VS Code](https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults) (MIT). Também usa Monaco, Shiki, TypeScript, [Mermaid](https://mermaid.js.org), [marked](https://marked.js.org), [DOMPurify](https://github.com/cure53/DOMPurify), os tipos do React e [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts), cada um com a própria licença.
+
+O Code é um projeto independente, sem ligação com a Microsoft. Até a versão 1.3, ele se chamava Traço.

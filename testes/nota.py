@@ -3,7 +3,7 @@ import atexit, os, shutil, subprocess, sys, tempfile, time
 from playwright.sync_api import sync_playwright
 aqui = os.path.dirname(os.path.abspath(__file__)); raiz = os.path.dirname(aqui)
 git = sys.argv[1] if len(sys.argv) > 1 else 'git'; telas = sys.argv[2] if len(sys.argv) > 2 else None
-base = tempfile.mkdtemp(prefix='traco-'); d = base + '/www/notas'; cls = base + '/cls'; os.makedirs(cls); os.makedirs(d)
+base = tempfile.mkdtemp(prefix='code-'); d = base + '/www/notas'; cls = base + '/cls'; os.makedirs(cls); os.makedirs(d)
 env = {k: v for k, v in os.environ.items() if k not in ('JAVA_TOOL_OPTIONS', '_JAVA_OPTIONS')}
 F = d + '/README.md'
 T = """Meu projeto
@@ -44,8 +44,8 @@ repetido
 """.replace('\n', '\r\n')
 open(F, 'w', newline='').write(T)
 subprocess.check_call(['git', 'init', '-q', d]); subprocess.check_call(['git', '-C', d, 'add', '.']); subprocess.check_call(['git', '-C', d, '-c', 'user.name=A', '-c', 'user.email=a@b.c', 'commit', '-qm', 'x'])
-subprocess.check_call(['javac', '-nowarn', '-d', cls, raiz + '/app/java/br/com/jhonatan/traco/Motor.java', aqui + '/Servidor.java'], env=env)
-srv = subprocess.Popen(['java', '-cp', cls, 'br.com.jhonatan.traco.Servidor', raiz + '/app/assets/web', '8942', git], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); atexit.register(srv.kill); time.sleep(1.5)
+subprocess.check_call(['javac', '-nowarn', '-d', cls, raiz + '/app/java/br/com/jhonatan/code/Motor.java', aqui + '/Servidor.java'], env=env)
+srv = subprocess.Popen(['java', '-cp', cls, 'br.com.jhonatan.code.Servidor', raiz + '/app/assets/web', '8942', git], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); atexit.register(srv.kill); time.sleep(1.5)
 ok = falhas = 0; atual = T
 with sync_playwright() as pw:
     b = pw.chromium.launch(); p = b.new_context(viewport={'width': 1280, 'height': 900}, has_touch=True).new_page(); p.set_default_timeout(6000); erros = []; p.on('pageerror', lambda e: erros.append(str(e)))
@@ -134,5 +134,5 @@ with sync_playwright() as pw:
     # outro app mudou o arquivo no meio da digitação
     cursor('h1', 'novos'); p.keyboard.type('ABC'); open(F, 'w', newline='').write(atual + 'de fora\r\n'); os.utime(F, (time.time() + 5,) * 2); p.evaluate("__acordar()"); p.wait_for_timeout(1500); ve('pergunta antes de passar por cima', p.locator('.janela', has_text='mudou fora').count() == 1 and 'de fora' in open(F).read()); p.locator('.janela button', has_text='Cancelar').click(); a = arq(); ve('fica com a versão de fora', a.endswith('de fora\r\n') and 'ABC' not in a and 'ABC' not in p.locator('.md h1').inner_text(), a[-60:])
     p.get_by_role('button', name='Travar para só ler').click(); ve('trava para só ler', p.locator('.md [contenteditable]').count() == 0)
-    p.get_by_role('button', name='Ver o Markdown').click(); p.wait_for_timeout(300); ve('Markdown puro continua a um toque', p.evaluate("__traco.atual.tipo") == 'texto'); ve('sem erros', not erros, erros); b.close()
+    p.get_by_role('button', name='Ver o Markdown').click(); p.wait_for_timeout(300); ve('Markdown puro continua a um toque', p.evaluate("__code.atual.tipo") == 'texto'); ve('sem erros', not erros, erros); b.close()
 print(f'{ok} ok, {falhas} falhas'); shutil.rmtree(base, ignore_errors=True); sys.exit(bool(falhas))

@@ -1,16 +1,16 @@
 <resources>
-  <color name="bg">#282a36</color>
+  <color name="bg">#121314</color>
   <style name="Escuro" parent="@android:style/Theme.Material.NoActionBar">
-    <item name="android:colorPrimary">#282a36</item>
-    <item name="android:colorAccent">#bd93f9</item>
+    <item name="android:colorPrimary">#121314</item>
+    <item name="android:colorAccent">#3994bc</item>
     <item name="android:windowBackground">@color/bg</item>
-    <item name="android:statusBarColor">#21222c</item>
-    <item name="android:navigationBarColor">#21222c</item>
-    <item name="android:colorBackground">#282a36</item>
-    <item name="android:popupBackground">#343746</item>
+    <item name="android:statusBarColor">#191a1b</item>
+    <item name="android:navigationBarColor">#191a1b</item>
+    <item name="android:colorBackground">#121314</item>
+    <item name="android:popupBackground">#202122</item>
   </style>
   <style name="Claro" parent="@android:style/Theme.Material.Light.NoActionBar">
-    <item name="android:colorAccent">#0969da</item>
+    <item name="android:colorAccent">#0069cc</item>
     <item name="android:windowBackground">@android:color/white</item>
   </style>
 </resources>

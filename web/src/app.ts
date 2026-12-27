@@ -53,7 +53,7 @@ let ed: monaco.editor.IStandaloneCodeEditor, dif: monaco.editor.IStandaloneDiffE
 let marcas: monaco.editor.IEditorDecorationsCollection, fantasma: monaco.editor.IEditorDecorationsCollection, achados: monaco.editor.IEditorDecorationsCollection;
 
 const opcoesEditor = (): monaco.editor.IEditorOptions => ({
-  fontFamily: 'Traco, monospace', fontSize: op.letra, lineHeight: 1.55, fontLigatures: false, wordWrap: op.quebra ? 'on' : 'off', minimap: { enabled: op.minimapa, renderCharacters: false },
+  fontFamily: 'Code, monospace', fontSize: op.letra, lineHeight: 1.55, fontLigatures: false, wordWrap: op.quebra ? 'on' : 'off', minimap: { enabled: op.minimapa, renderCharacters: false },
   readOnly: !editando, domReadOnly: !editando,
 });
 const FIXAS: monaco.editor.IStandaloneEditorConstructionOptions = {
@@ -146,7 +146,7 @@ async function gravarUm(c: string, forcar = false) {
     atualizarEstado();
   } catch (e: any) {
     if (e.message !== 'MUDOU') return falhou(e);
-    const meu = await confirmar('O arquivo mudou fora do Traço', ultimoNome(c) + ' foi alterado por outro app, talvez por uma sincronização. Qual versão vale?', 'A que estou editando');
+    const meu = await confirmar('O arquivo mudou fora do Code', ultimoNome(c) + ' foi alterado por outro app, talvez por uma sincronização. Qual versão vale?', 'A que estou editando');
     if (meu) return gravarUm(c, true);
     await recarregar(c, a);
   }
@@ -323,8 +323,8 @@ function botoesTopo() {
     if (a.tipo === 'texto' && !a.depois) {
       if (git && marcasDe(abertos.get(a.caminho)!).length) b.push(botao('git-compare', 'Ver o que mudou', () => verAlteracoes()));
       if (git) b.push(botao('account', 'Autor de cada linha', () => { verAutores = !verAutores; colunaAutores(); botoesTopo(); }, 'so-largo' + (verAutores ? ' on' : '')));
-      b.push(botao('list-tree', 'Símbolos do arquivo', () => { ed.focus(); ed.trigger('traco', 'editor.action.quickOutline', null); }));
-      b.push(botao('search', 'Localizar', () => { ed.focus(); ed.trigger('traco', 'actions.find', null); }));
+      b.push(botao('list-tree', 'Símbolos do arquivo', () => { ed.focus(); ed.trigger('code', 'editor.action.quickOutline', null); }));
+      b.push(botao('search', 'Localizar', () => { ed.focus(); ed.trigger('code', 'actions.find', null); }));
     }
   }
   if (a && !a.id.startsWith('b:') && (a.tipo === 'texto' || a.tipo === 'diff' && a.depois === abertos.get(a.caminho)?.modelo)) b.push(botao(editando ? 'book' : 'edit', editando ? 'Voltar à leitura' : 'Editar', alternarEdicao, editando ? 'on' : ''));
@@ -339,7 +339,7 @@ function alternarEdicao() {
   folha?.nota.terminar();
   mostrar(atual);
   if (editando && atual?.tipo === 'texto') ed.focus(); else (document.activeElement as HTMLElement)?.blur();
-  aviso(editando ? 'Editando. O Traço salva sozinho.' : 'Modo leitura');
+  aviso(editando ? 'Editando. O Code salva sozinho.' : 'Modo leitura');
 }
 
 function alternarNota(a: Aba) {
@@ -485,7 +485,7 @@ function linhaAtual() {
       : h('div.quem', {}, h('span', { texto: nova ? 'Linha alterada por você, ainda sem commit' : git || !raiz ? '' : 'Pasta sem Git' })),
     ...(ts && pal && /^[A-Za-z_$]/.test(pal.word) && a.depois?.uri.scheme !== 'biblioteca' ? [acao('symbol-method', 'Definição', 'editor.action.revealDefinition'), acao('references', 'Referências', 'editor.action.goToReferences'), acao('info', 'Tipo', 'editor.action.showHover')] : []));
 }
-const acao = (i: string, n: string, id: string) => h('button.acao', { 'aria-label': n, onpointerdown: (e: Event) => e.preventDefault(), onclick: () => { ed.focus(); ed.trigger('traco', id, id.endsWith('showHover') ? { focus: 'noAutoFocus' } : null); } }, icone(i), h('span', { texto: n }));
+const acao = (i: string, n: string, id: string) => h('button.acao', { 'aria-label': n, onpointerdown: (e: Event) => e.preventDefault(), onclick: () => { ed.focus(); ed.trigger('code', id, id.endsWith('showHover') ? { focus: 'noAutoFocus' } : null); } }, icone(i), h('span', { texto: n }));
 
 async function cartao(q: Autoria) {
   const c = await git!.commit(q.id).catch(() => null);
@@ -905,7 +905,7 @@ function ajustes() {
     h('div.opcao', {}, h('span', { texto: 'Tamanho da letra' }), botao('remove', 'Menor', letra(-1)), n, botao('add', 'Maior', letra(1))),
     chave('quebra', 'Quebrar linhas longas'), chave('autoria', 'Autor no fim da linha'), chave('minimapa', 'Miniatura do código'),
     git && h('button.opcao', { estilo: 'width:100%;text-align:left', onclick: () => quemSou(true) }, h('span', { texto: 'Assinatura dos commits' }), icone('chevron-right')),
-    h('button.opcao', { estilo: 'width:100%;text-align:left', onclick: () => { while (fecharJanela()); inicio(); } }, h('span', { texto: 'Trocar de projeto' }), icone('chevron-right')), h('p', { estilo: 'padding-top:12px;font-size:12px', texto: 'Traço ' + VERSAO }))]);
+    h('button.opcao', { estilo: 'width:100%;text-align:left', onclick: () => { while (fecharJanela()); inicio(); } }, h('span', { texto: 'Trocar de projeto' }), icone('chevron-right')), h('p', { estilo: 'padding-top:12px;font-size:12px', texto: 'Code ' + VERSAO }))]);
 }
 function tamanho(n: number) { op.letra = Math.max(9, Math.min(32, Math.round(n))); ed.updateOptions({ fontSize: op.letra }); dif.updateOptions({ fontSize: op.letra }); guardarOpcoes(); }
 
@@ -1020,15 +1020,15 @@ async function abrirProjeto(dir: string) {
   } catch (e) { falhou(e); inicio(); }
 }
 
-const LOGO = '<svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--c4)"/><stop offset="1" stop-color="var(--destaque)"/></linearGradient></defs><rect x="4" y="4" width="100" height="100" rx="24" fill="var(--barra)" stroke="var(--linha)" stroke-width="2"/><path d="M31 70C43 70 41 38 52 38S60 70 69 70 75 52 77 42" fill="none" stroke="url(#g)" stroke-width="7.5" stroke-linecap="round"/><circle cx="31" cy="70" r="8.2" fill="var(--c6)"/><circle cx="77" cy="39" r="8.2" fill="var(--c2)"/></svg>';
+const LOGO = '<svg viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c9bff"/><stop offset="1" stop-color="#0057c2"/></linearGradient></defs><rect width="108" height="108" rx="24" fill="url(#g)"/><g fill="none" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 54 43 73M84 54 65 73" stroke="#a9d4ff"/><path d="M43 35 24 54M65 35 84 54" stroke="#fff"/></g></svg>';
 
 async function inicio() {
   await salvarTudo();
   raiz = '';
-  const marca = h('div.marca'); marca.innerHTML = LOGO; marca.append(h('div', {}, h('h1', { texto: 'Traço' }), h('p', { texto: 'Leia, compare e edite seu código.' })));
+  const marca = h('div.marca'); marca.innerHTML = LOGO; marca.append(h('div', {}, h('h1', { texto: 'Code' }), h('p', { texto: 'Leia, compare e edite seu código.' })));
   const l = h('div', {}, h('div.recado', { texto: 'Procurando projetos no tablet…' }));
   $raiz.replaceChildren(h('div.inicio', {}, h('div', {}, marca, l, h('div.lado', { estilo: 'gap:8px;margin-top:16px;flex-wrap:wrap' }, h('button.b.cheio', { onclick: () => aparelho('pasta') }, icone('folder-opened'), 'Abrir uma pasta'), h('button.b', { onclick: () => escolherCores() }, icone('symbol-color'), 'Cores')))));
-  if (window.Android && aparelho('permissao') !== 'ok') return l.replaceChildren(h('div.recado', { texto: 'O Traço precisa de acesso aos arquivos para abrir seus projetos.' }), h('button.b.cheio', { onclick: () => aparelho('pedirPermissao') }, 'Permitir'));
+  if (window.Android && aparelho('permissao') !== 'ok') return l.replaceChildren(h('div.recado', { texto: 'O Code precisa de acesso aos arquivos para abrir seus projetos.' }), h('button.b.cheio', { onclick: () => aparelho('pedirPermissao') }, 'Permitir'));
   try {
     const rec: string[] = lembrar('recentes') || [], achou = partes(await pedir('projetos', window.Android ? aparelho('armazenamento') : (window as any).__base));
     const tem = partes(await pedir('datas', ...rec)), todos = [...rec.filter((_, i) => +tem[i] > 0), ...achou.filter(x => !rec.includes(x))];
@@ -1047,7 +1047,7 @@ window.__voltar = () => {
   if (fecharJanela()) return true;
   if (folha?.nota.editando) { (document.activeElement as HTMLElement)?.blur(); folha.nota.terminar(); return true; }
   if (!raiz) return false;
-  if ($centro.querySelector('.find-widget.visible, .peekview-widget, .quick-input-widget:not([style*="none"])')) { ed.trigger('traco', 'closeFindWidget', null); ed.trigger('traco', 'closeReferenceSearch', null); (document.activeElement as HTMLElement)?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true } as any)); return true; }
+  if ($centro.querySelector('.find-widget.visible, .peekview-widget, .quick-input-widget:not([style*="none"])')) { ed.trigger('code', 'closeFindWidget', null); ed.trigger('code', 'closeReferenceSearch', null); (document.activeElement as HTMLElement)?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true } as any)); return true; }
   if (estreito() && painel) { mostrarPainel(''); return true; }
   if (editando) { alternarEdicao(); return true; }
   if (voltas.length) { voltarLugar(); return true; }
@@ -1067,7 +1067,7 @@ document.addEventListener('keydown', e => {
   tema = temas.find(t => t.id === lembrar('cores')) || temas[0];
   pintar(tema);
   Object.assign(op, lembrar('opcoes') || {});
-  await Promise.all([prepararLinguagens(temas), document.fonts.load('15px Traco')]);
+  await Promise.all([prepararLinguagens(temas), document.fonts.load('15px Code')]);
   vestir(tema); opcoesTs(); montar(); montarBarraNota();
   if (!lembrar('cores')) await escolherCores(true);
   const p = lembrar('projeto');
@@ -1075,4 +1075,4 @@ document.addEventListener('keydown', e => {
   aparelho('pronto');
 })().catch(falhou);
 
-(window as any).__traco = { abrirProjeto, irPara, abrir, get ed() { return ed; }, get dif() { return dif; }, get estado() { return estado; }, get abas() { return abas; }, get atual() { return atual; }, abertos, monaco };
+(window as any).__code = { abrirProjeto, irPara, abrir, get ed() { return ed; }, get dif() { return dif; }, get estado() { return estado; }, get abas() { return abas; }, get atual() { return atual; }, abertos, monaco };

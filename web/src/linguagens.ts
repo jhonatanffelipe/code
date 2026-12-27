@@ -21,6 +21,7 @@ import prisma from '@shikijs/langs/prisma'; import graphql from '@shikijs/langs/
 import diff from '@shikijs/langs/diff'; import c from '@shikijs/langs/c'; import cpp from '@shikijs/langs/cpp'; import csharp from '@shikijs/langs/csharp'; import go from '@shikijs/langs/go'; import kotlin from '@shikijs/langs/kotlin'; import php from '@shikijs/langs/php';
 import dracula from '@shikijs/themes/dracula'; import nord from '@shikijs/themes/nord'; import onedark from '@shikijs/themes/one-dark-pro';
 import github from '@shikijs/themes/github-light'; import latte from '@shikijs/themes/catppuccin-latte'; import solarized from '@shikijs/themes/solarized-light';
+import vsEscuro from './vscode-escuro.json'; import vsClaro from './vscode-claro.json'; // Dark 2026 e Light 2026, de microsoft/vscode (MIT)
 import tiposReact from 'tipos:react';
 import type { Tema } from './temas';
 
@@ -52,7 +53,7 @@ export function linguaDe(caminho: string): string {
   return EXTENSOES[n.slice(n.lastIndexOf('.') + 1)] || 'plaintext';
 }
 
-const TEMAS: Record<string, any> = { dracula, nord, onedark, github, latte, solarized };
+const TEMAS: Record<string, any> = { 'vscode-escuro': vsEscuro, 'vscode-claro': vsClaro, dracula, nord, onedark, github, latte, solarized };
 let realce: ReturnType<typeof createHighlighterCoreSync>;
 
 class Estado implements monaco.languages.IState {
@@ -114,11 +115,12 @@ const mistura = (a: string, b: string, p: number) => '#' + [1, 3, 5].map(i => Ma
 
 export function aplicarCores(t: Tema) {
   const x: any = realce.getTheme(t.id);
+  const proprias = Object.fromEntries(Object.entries(x.colors || {}).filter(([, c]) => /^#[0-9a-f]{3,8}$/i.test(c as string))) as any;
   const v = t.cores[2], r = t.cores[1], az = t.cores[4];
   monaco.editor.defineTheme(t.id, {
     base: t.claro ? 'vs' : 'vs-dark', inherit: true, rules: [{ token: '', foreground: t.texto.slice(1), background: t.fundo.slice(1) }],
     colors: {
-      ...Object.fromEntries(Object.entries(x.colors || {}).filter(([, c]) => /^#[0-9a-f]{3,8}$/i.test(c as string))) as any,
+      ...proprias,
       'editor.background': t.fundo, 'editor.foreground': t.texto, 'editorCursor.foreground': t.destaque, 'editorGutter.background': t.fundo,
       'editorLineNumber.foreground': mistura(t.apagado, t.fundo, .25), 'editorLineNumber.activeForeground': t.texto, 'editor.lineHighlightBackground': mistura(t.fundo, t.texto, .055), 'editor.lineHighlightBorder': '#00000000',
       'editor.selectionBackground': t.linha + (t.claro ? '' : 'cc'), 'editorWidget.background': t.barra, 'editorWidget.border': t.linha, 'editorHoverWidget.background': t.barra, 'editorHoverWidget.border': t.linha, 'editorHoverWidget.foreground': t.texto,
@@ -128,6 +130,7 @@ export function aplicarCores(t: Tema) {
       'diffEditor.insertedTextBackground': v + '40', 'diffEditor.removedTextBackground': r + '40', 'diffEditor.insertedLineBackground': v + '1f', 'diffEditor.removedLineBackground': r + '1f', 'diffEditor.diagonalFill': t.linha + '60', 'diffEditor.border': t.linha, 'diffEditorGutter.insertedLineBackground': v + '33', 'diffEditorGutter.removedLineBackground': r + '33',
       'diffEditor.unchangedRegionBackground': t.barra, 'diffEditor.unchangedRegionForeground': t.apagado, 'diffEditor.unchangedCodeBackground': '#00000000', 'editorIndentGuide.background1': t.linha + '88', 'editorIndentGuide.activeBackground1': t.apagado, 'quickInput.background': t.barra, 'quickInput.foreground': t.texto, 'quickInputList.focusBackground': t.linha, 'quickInputList.focusForeground': t.texto, 'list.hoverBackground': t.linha + '66', 'list.focusBackground': t.linha,
       'menu.background': t.barra, 'menu.foreground': t.texto, 'menu.selectionBackground': t.linha, 'menu.selectionForeground': t.texto, 'menu.border': t.linha, 'widget.shadow': '#00000055', 'editorLink.activeForeground': az, 'editorOverviewRuler.border': '#00000000',
+      ...(t.id.startsWith('vscode-') ? Object.fromEntries(Object.entries(proprias).filter(([c]) => !c.startsWith('scrollbar'))) : {}), // os nativos usam as cores do próprio VS Code
     },
   });
   monaco.editor.setTheme(t.id);

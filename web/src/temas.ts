@@ -2,7 +2,7 @@ import texto from '../../app/temas.txt';
 
 export interface Tema { id: string; nome: string; claro: boolean; fundo: string; texto: string; barra: string; linha: string; apagado: string; destaque: string; cores: string[] }
 
-/** Os mesmos seis temas do Terminal e do Laço (app/temas.txt). */
+/** Os dois temas nativos do VS Code (o escuro é o padrão) e os seis do Terminal (app/temas.txt). */
 export const temas: Tema[] = texto.trim().split('\n').map((l: string) => {
   const f = l.split('|'), c = (x: string) => '#' + x;
   return { id: f[0], nome: f[1], claro: f[2] === '1', fundo: c(f[3]), texto: c(f[4]), barra: c(f[6]), linha: c(f[7]), apagado: c(f[8]), destaque: c(f[9]), cores: f[10].split(' ').map(c) };

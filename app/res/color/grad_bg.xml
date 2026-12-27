@@ -1,4 +1,4 @@
-<gradient xmlns:android="http://schemas.android.com/apk/res/android" android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108">
-  <item android:offset="0" android:color="#ff383a4c"/>
-  <item android:offset="1" android:color="#ff15161e"/>
+<gradient xmlns:android="http://schemas.android.com/apk/res/android" android:type="linear" android:startX="18" android:startY="18" android:endX="90" android:endY="90">
+  <item android:offset="0" android:color="#ff1c9bff"/>
+  <item android:offset="1" android:color="#ff0057c2"/>
 </gradient>
